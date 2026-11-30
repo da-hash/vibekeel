@@ -1,0 +1,26 @@
+# CI for a Python app managed with uv. Copy to .github/workflows/ci.yml and adapt.
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Secret scan (full history)
+        run: npx --yes github:da-hash/vibekeel scan secrets . --history
+      - name: Dependency audit
+        run: uvx pip-audit

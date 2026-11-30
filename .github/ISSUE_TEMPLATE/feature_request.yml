@@ -1,0 +1,22 @@
+name: Idea or new check
+description: Suggest a skill, guard or scanner check
+labels: [enhancement]
+body:
+  - type: textarea
+    id: mistake
+    attributes:
+      label: The real mistake this prevents (or the time it saves)
+      description: vibekeel adds things that stop real mistakes. Describe a time an agent got this wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you'd add
+  - type: checkboxes
+    id: bar
+    attributes:
+      label: The bar
+      options:
+        - label: It isn't already built into Claude Code (or the other agents vibekeel supports)
+        - label: It helps most projects, not just one stack

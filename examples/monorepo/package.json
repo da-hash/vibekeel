@@ -1,0 +1,6 @@
+{
+  "name": "monorepo-example",
+  "private": true,
+  "description": "vibekeel example: a small monorepo where each package has its own checks and readiness profile",
+  "workspaces": ["apps/*", "packages/*"]
+}

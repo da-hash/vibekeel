@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Notes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: Inter, sans-serif; background: #ffffff; color: #111827; }
+    .hint { font-size: 10px; color: #9ca3af; }
+    button:focus { outline: none; }
+  </style>
+</head>
+<body>
+  <h1>Notes</h1>
+  <select id="who"><option>ana</option><option>ben</option></select>
+  <input id="title" placeholder="Title">
+  <button id="add"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor"/></svg></button>
+  <p class="hint">Notes are private to you.</p>
+  <ul id="list"></ul>
+  <script>
+    const who = () => document.getElementById('who').value;
+    async function load() {
+      const res = await fetch('/api/notes', { headers: { 'x-user': who() } });
+      const list = document.getElementById('list');
+      list.innerHTML = '';
+      for (const n of await res.json()) {
+        const li = document.createElement('li');
+        li.innerHTML = '<b>' + n.title + '</b>';
+        list.appendChild(li);
+      }
+    }
+    document.getElementById('add').onclick = async () => {
+      await fetch('/api/notes', { method: 'POST', headers: { 'x-user': who(), 'content-type': 'application/json' },
+        body: JSON.stringify({ title: document.getElementById('title').value, body: '' }) });
+      load();
+    };
+    document.getElementById('who').onchange = load;
+    load();
+  </script>
+</body>
+</html>

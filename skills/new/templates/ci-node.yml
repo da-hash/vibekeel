@@ -1,0 +1,27 @@
+# CI for a Node / TypeScript app. Copy to .github/workflows/ci.yml and remove steps your project doesn't have.
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0            # full history, so the secret scan sees every commit
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint --if-present
+      - run: npm run typecheck --if-present
+      - run: npm test
+      - run: npm run build --if-present
+      - name: Secret scan (full history)
+        run: npx --yes github:da-hash/vibekeel scan secrets . --history
+      - name: Dependency audit
+        run: npm audit --omit=dev --audit-level=high

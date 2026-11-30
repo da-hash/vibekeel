@@ -1,0 +1,22 @@
+name: Bug report
+description: A skill, scanner or script did the wrong thing
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The skill or command you ran, and a minimal example project if you can share one. Never paste real secrets.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: OS, shell, Node, agent and vibekeel version
+      placeholder: macOS 15, zsh, Node 22, Claude Code, vibekeel 0.5.0

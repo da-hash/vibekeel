@@ -1,0 +1,30 @@
+name: A guard blocked something it shouldn't
+description: A guard denied or asked about a legitimate action
+labels: [false-positive]
+body:
+  - type: input
+    id: guard
+    attributes:
+      label: Guard
+      description: The name shown in the message, e.g. protect-secrets
+    validations:
+      required: true
+  - type: textarea
+    id: call
+    attributes:
+      label: The command or tool call
+      description: Paste it exactly. Replace any real secret with a fake one.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it should be allowed
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: OS, shell and vibekeel version
+      placeholder: Windows 11, PowerShell, vibekeel 0.5.0

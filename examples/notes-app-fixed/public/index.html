@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes - private notes for you</title>
+  <meta name="description" content="A tiny private notes app used as the vibekeel walkthrough example.">
+  <link rel="canonical" href="https://notes.example.test/">
+  <style>
+    :root { --bg: #ffffff; --text: #111827; --muted: #4b5563; --focus: #2563eb; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #0f1115; --text: #e5e7eb; --muted: #9ca3af; } }
+    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    .hint { font-size: 14px; color: var(--muted); }
+    button, input, select { font-size: 16px; min-height: 44px; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Notes</h1>
+    <label for="who">Signed in as</label>
+    <select id="who"><option>ana</option><option>ben</option></select>
+    <label for="title">New note title</label>
+    <input id="title" maxlength="200">
+    <button id="add" aria-label="Add note"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor"/></svg></button>
+    <p class="hint">Notes are private to you. <a href="/privacy">Privacy</a></p>
+    <ul id="list" aria-live="polite"></ul>
+  </main>
+  <script>
+    const who = () => document.getElementById('who').value;
+    async function load() {
+      const res = await fetch('/api/notes', { headers: { 'x-user': who() } });
+      const list = document.getElementById('list');
+      list.replaceChildren();
+      for (const n of await res.json()) {
+        const li = document.createElement('li');
+        const b = document.createElement('b');
+        b.textContent = n.title; // text, never HTML
+        li.appendChild(b);
+        list.appendChild(li);
+      }
+    }
+    document.getElementById('add').onclick = async () => {
+      await fetch('/api/notes', { method: 'POST', headers: { 'x-user': who(), 'content-type': 'application/json' },
+        body: JSON.stringify({ title: document.getElementById('title').value, body: '' }) });
+      load();
+    };
+    document.getElementById('who').onchange = load;
+    load();
+  </script>
+</body>
+</html>

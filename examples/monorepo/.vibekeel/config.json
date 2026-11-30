@@ -1,0 +1,9 @@
+{
+  "check": {
+    "profile": "prototype",
+    "packages": [
+      { "path": "apps/web", "profile": "public" },
+      { "path": "packages/pricing", "profile": "sensitive" }
+    ]
+  }
+}

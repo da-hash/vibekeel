@@ -1,0 +1,47 @@
+{
+  "name": "vibekeel",
+  "version": "0.10.0",
+  "description": "Small on purpose: 24 skills, 6 agents and 7 guards, each there because it stops a real mistake. Takes a new idea or a half-built vibe-coded app to production, with hooks that block leaked secrets, destructive commands and unproven deploys, and evidence gates tied to every commit. For Claude Code, Codex, Cursor, Copilot and Gemini.",
+  "author": {
+    "name": "da-hash"
+  },
+  "homepage": "https://github.com/da-hash/vibekeel",
+  "repository": "https://github.com/da-hash/vibekeel",
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "skills",
+    "guardrails",
+    "security",
+    "qa",
+    "testing",
+    "deploy",
+    "pentest",
+    "seo",
+    "vibe-coding"
+  ],
+  "skills": "./skills/",
+  "hooks": "./hooks/codex-hooks.json",
+  "interface": {
+    "displayName": "vibekeel",
+    "shortDescription": "Compact path from an empty folder or a half-built app to production, with guardrails enforced by hooks.",
+    "longDescription": "Small on purpose: one skill per phase, six focused agents and seven guards, with no pile of overlapping skills. vibekeel starts a new app from scratch (plan, proven stack, tests, CI, guardrails, walking skeleton on staging) or takes over a half-built vibe-coded app, then guides it through building, testing, QA, security audit, authorized pentest, legal, UI, SEO, performance, launch check, deploy and operations. Hooks block leaked secrets, destructive commands, out-of-scope security scans and production deploys without passing checks and a go decision for the exact commit.",
+    "developerName": "da-hash",
+    "category": "Coding",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/da-hash/vibekeel",
+    "brandColor": "#2563EB",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/logo.svg",
+    "screenshots": [],
+    "defaultPrompt": [
+      "Use the new skill to start a brand-new app from an idea, with tests, CI and guardrails from day one.",
+      "Use the start skill to see where this existing project really stands and what to do next.",
+      "Use the launch-check skill to decide if this is ready for production."
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "vibekeel",
+  "owner": {
+    "name": "da-hash"
+  },
+  "metadata": {
+    "description": "Small on purpose: 24 skills, 6 agents and 7 guards, each there because it stops a real mistake. Takes a new idea or a half-built vibe-coded app to production, with hooks that block leaked secrets, destructive commands and unproven deploys, and evidence gates tied to every commit. For Claude Code, Codex, Cursor, Copilot and Gemini."
+  },
+  "plugins": [
+    {
+      "name": "vibekeel",
+      "source": "./",
+      "description": "Small on purpose: 24 skills, 6 agents and 7 guards, each there because it stops a real mistake. Takes a new idea or a half-built vibe-coded app to production, with hooks that block leaked secrets, destructive commands and unproven deploys, and evidence gates tied to every commit. For Claude Code, Codex, Cursor, Copilot and Gemini."
+    }
+  ]
+}

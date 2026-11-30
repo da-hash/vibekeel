@@ -1,0 +1,6 @@
+{
+  "name": "pricing",
+  "private": true,
+  "main": "index.js",
+  "scripts": { "test": "node --test checks.js" }
+}

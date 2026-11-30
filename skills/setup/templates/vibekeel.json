@@ -1,0 +1,17 @@
+{
+  "protectedBranches": [
+    "main",
+    "master"
+  ],
+  "protectedHosts": [],
+  "protectedTools": [],
+  "secretFiles": [],
+  "allowFiles": [],
+  "secretScanIgnore": [],
+  "disabled": [],
+  "pentest": {
+    "targets": [],
+    "production": []
+  },
+  "deployGate": true
+}

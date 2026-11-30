@@ -1,0 +1,44 @@
+{
+  "name": "vibekeel",
+  "private": true,
+  "version": "0.10.0",
+  "description": "Compact skills, enforced guardrails and evidence gates that take a new or half-built vibe-coded app to production, for Claude Code, Codex, Cursor, Copilot and Gemini.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "release": "node scripts/release.js",
+    "eval": "node scripts/eval.js"
+  },
+  "bin": {
+    "vibekeel": "scripts/install.js"
+  },
+  "files": [
+    ".claude-plugin",
+    ".codex-plugin",
+    ".agents",
+    "hooks",
+    "scripts",
+    "skills",
+    "assets",
+    "README.md",
+    "LICENSE",
+    "CREDITS.md",
+    "evals",
+    "agents",
+    "examples",
+    "docs"
+  ],
+  "keywords": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "copilot",
+    "gemini",
+    "agent-skills",
+    "guardrails",
+    "vibe-coding"
+  ]
+}

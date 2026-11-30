@@ -1,0 +1,33 @@
+{
+  "name": "vibekeel",
+  "version": "0.10.0",
+  "description": "Small on purpose: 24 skills, 6 agents and 7 guards, each there because it stops a real mistake. Takes a new idea or a half-built vibe-coded app to production, with hooks that block leaked secrets, destructive commands and unproven deploys, and evidence gates tied to every commit. For Claude Code, Codex, Cursor, Copilot and Gemini.",
+  "author": {
+    "name": "da-hash"
+  },
+  "homepage": "https://github.com/da-hash/vibekeel",
+  "repository": "https://github.com/da-hash/vibekeel",
+  "license": "MIT",
+  "keywords": [
+    "guardrails",
+    "hooks",
+    "security",
+    "qa",
+    "testing",
+    "release",
+    "claude-code",
+    "gdpr",
+    "compliance",
+    "privacy",
+    "lifecycle",
+    "pentest",
+    "deploy",
+    "ui",
+    "accessibility",
+    "vibe-coding",
+    "seo",
+    "geo",
+    "aeo",
+    "ai-search"
+  ]
+}

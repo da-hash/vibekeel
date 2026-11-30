@@ -1,0 +1,10 @@
+version: 2
+updates:
+  # vibekeel has no npm dependencies; this keeps the SHA-pinned GitHub Actions current.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

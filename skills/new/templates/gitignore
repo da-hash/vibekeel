@@ -1,0 +1,25 @@
+# dependencies and build output
+node_modules/
+dist/
+build/
+.next/
+.astro/
+.venv/
+__pycache__/
+vendor/
+coverage/
+
+# secrets: never commit; .env.example lists the variables with empty values
+.env
+.env.*
+!.env.example
+
+# vibekeel evidence is tied to a commit, so it never goes into git
+.vibekeel/gates/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

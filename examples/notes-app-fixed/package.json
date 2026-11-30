@@ -1,0 +1,9 @@
+{
+  "name": "notes-app-fixed",
+  "private": true,
+  "description": "vibekeel walkthrough example: the notes app after its findings were fixed",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test checks.js"
+  }
+}

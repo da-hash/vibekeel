@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 128" role="img" aria-label="vibekeel">
+  <rect width="128" height="128" rx="28" fill="#0B1F3A"/>
+  <path d="M64 18 V56 H92 Z" fill="#E8F1FF"/>
+  <path d="M60 26 V56 H40 Z" fill="#7DD3FC"/>
+  <rect x="61" y="16" width="3" height="44" rx="1.5" fill="#E8F1FF"/>
+  <path d="M20 62 H108 L94 82 H34 Z" fill="#E8F1FF"/>
+  <path d="M57 82 H71 L67 108 H61 Z" fill="#38BDF8"/>
+  <text x="152" y="84" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#38BDF8">vibe<tspan fill="#0B1F3A">keel</tspan></text>
+</svg>
